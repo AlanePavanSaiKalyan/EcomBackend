@@ -53,4 +53,32 @@ public class ProductController {
         byte[] img = product.getImageData();
         return ResponseEntity.ok().contentType(MediaType.valueOf(product.getImageType())).body(img);
     }
+
+    @PutMapping("/product/{prodId}")
+    public ResponseEntity<String> updateProduct(@PathVariable int prodId, @RequestPart Product product,@RequestPart MultipartFile file){
+        Product product1 = null;
+        try{
+            product1=productService.updateProduct(prodId,product,file);
+
+        }catch(Exception e){
+            return new ResponseEntity<>("Failed to update",HttpStatus.BAD_REQUEST);
+        }
+        if(product1!=null){
+            return new ResponseEntity<>("Updated",HttpStatus.OK);
+        }
+        else{
+            return new ResponseEntity<>("Failed to update",HttpStatus.BAD_REQUEST);
+        }
+    }
+    @DeleteMapping("/product/{prodId}")
+    public ResponseEntity<String> deleteProduct(@PathVariable int prodId){
+    Product product=productService.getProduct(prodId);
+    if(product!=null){
+        productService.deleteProduct(prodId);
+        return  new ResponseEntity<>("Deleted",HttpStatus.OK);
+    }
+    else{
+        return new ResponseEntity<>("Failed to Delete",HttpStatus.BAD_REQUEST);
+    }
+    }
 }

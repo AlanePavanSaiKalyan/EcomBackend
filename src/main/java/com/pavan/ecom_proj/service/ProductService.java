@@ -29,4 +29,15 @@ public class ProductService {
         product.setImageData(multipartFile.getBytes());
         return productRepository.save(product);
     }
+
+    public Product updateProduct(int prodId, Product product, MultipartFile file) throws IOException{
+        product.setImageType(file.getContentType());
+        product.setImageData(file.getBytes());
+        product.setImageName(file.getOriginalFilename());
+        return productRepository.save(product);
+    }
+
+    public void deleteProduct(int prodId) {
+        productRepository.deleteById(prodId);
+    }
 }
