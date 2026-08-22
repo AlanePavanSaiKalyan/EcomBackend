@@ -81,4 +81,10 @@ public class ProductController {
         return new ResponseEntity<>("Failed to Delete",HttpStatus.BAD_REQUEST);
     }
     }
+
+    @GetMapping("/products/search")
+    public ResponseEntity<List<Product>> searchProducts(@RequestParam String keyword){
+        List<Product> products= productService.getProducts(keyword);
+        return  new ResponseEntity<>(products,HttpStatus.OK);
+    }
 }

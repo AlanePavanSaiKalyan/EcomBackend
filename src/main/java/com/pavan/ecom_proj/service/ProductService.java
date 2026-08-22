@@ -40,4 +40,8 @@ public class ProductService {
     public void deleteProduct(int prodId) {
         productRepository.deleteById(prodId);
     }
+
+    public List<Product> getProducts(String keyword) {
+        return productRepository.searchKeyword(keyword);
+    }
 }
